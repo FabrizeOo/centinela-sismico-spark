@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centinela Sísmico | Monitoreo Global y Alerta Ciudadana</title>
+    <meta name="description" content="Centro de monitoreo sísmico global, análisis de riesgo por regiones y alertas ciudadanas en tiempo real.">
+    <meta name="theme-color" content="#050811">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+</svg>
+
+<div class="bg-grid-mesh" aria-hidden="true"></div>
+
+<!-- Cinta superior en vivo de actividad sísmica -->
+<div class="ticker-tape" aria-label="Flujo sísmico en tiempo real">
+    <div id="tickerTrack" class="ticker-track">
+        <span>Actualizando actividad sísmica mundial en tiempo real...</span>
+    </div>
+</div>
+
+<main class="shell">
+    <!-- Panel Superior de Monitoreo y Verificación Sísmica -->
+    <section class="medallion-hero" aria-label="Resumen de actividad sísmica y verificación de sensores">
+        <!-- Tarjeta 1: Red Mundial de Sensores -->
+        <article class="stage-card stage-bronze">
+            <div class="stage-tag">
+                <span class="pulse-dot dot-rose"></span>
+                <span>RED MUNDIAL DE SENSORES SÍSMICOS</span>
+            </div>
+            <div class="stage-main-num">
+                <strong id="statCrudos" class="mono">67,930</strong>
+                <span>señales captadas por estaciones</span>
+            </div>
+            <p id="statSubSpark" class="stage-desc">
+                Incluye todas las vibraciones detectadas por sismógrafos a nivel global antes de descartar micro-temblores imperceptibles o lecturas repetidas entre estaciones cercanas.
+            </p>
+            <div class="stage-footer">
+                <button type="button" id="btnVerCrudos" class="btn btn-glass">
+                    <svg class="i" aria-hidden="true"><use href="#i-activity"/></svg>
+                    <span>Ver señales descartadas por sensores</span>
+                </button>
+            </div>
+        </article>
+
+        <!-- Tarjeta 2: Personalización del Monitoreo para el Ciudadano -->
+        <article class="stage-card stage-spark">
+            <div class="stage-head-split">
+                <div class="stage-tag">
+                    <span class="pulse-dot dot-cyan"></span>
+                    <span>CENTRO DE MONITOREO Y PREVENCIÓN</span>
+                </div>
+                <span id="sparkBadgeVersion" class="spark-version-chip">Monitoreo Activo</span>
+            </div>
+
+            <h1>Vigilancia Sísmica y Evaluación de Peligro</h1>
+            <p class="stage-desc">
+                Ajusta la sensibilidad del monitor para enfocarte en los sismos relevantes según su magnitud y profundidad, y actualiza el mapa y boletín de alertas.
+            </p>
+
+            <div class="spark-form-grid">
+                <label class="spark-field">
+                    <span>Magnitud mínima a mostrar</span>
+                    <select id="selectSparkMinMag">
+                        <option value="2.5" selected>Desde M 2.5 · Todos los sismos sensibles</option>
+                        <option value="3.5">Desde M 3.5 · Sismos perceptibles en ciudad</option>
+                        <option value="4.5">Desde M 4.5 · Sismos moderados y fuertes</option>
+                        <option value="5.5">Desde M 5.5 · Solo terremotos mayores</option>
+                    </select>
+                </label>
+                <label class="spark-field">
+                    <span>Profundidad del epicentro</span>
+                    <select id="selectSparkMaxProf">
+                        <option value="700" selected>Hasta 700 km · Todas las profundidades</option>
+                        <option value="300">Hasta 300 km · Superficiales e intermedios</option>
+                        <option value="70">Hasta 70 km · Solo superficiales (mayor impacto)</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="spark-action-row">
+                <button type="button" id="btnEjecutarSpark" class="btn btn-spark-run">
+                    <svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>
+                    <span>Actualizar Boletín y Mapa Sísmico</span>
+                </button>
+            </div>
+        </article>
+
+        <!-- Tarjeta 3: Balance de Sismos Confirmados -->
+        <article class="stage-card stage-gold">
+            <div class="stage-tag">
+                <span class="pulse-dot dot-emerald"></span>
+                <span>BALANCE DE SISMOS CONFIRMADOS</span>
+            </div>
+            <div class="gold-ring-wrap">
+                <div class="donut-box">
+                    <svg viewBox="0 0 100 100" class="donut-svg" aria-hidden="true">
+                        <circle cx="50" cy="50" r="40" class="donut-bg"></circle>
+                        <circle id="donutPurezaCircle" cx="50" cy="50" r="40" class="donut-fg" stroke-dasharray="206 251.2"></circle>
+                    </svg>
+                    <div class="donut-center">
+                        <strong id="statPurezaPct" class="mono">82.2%</strong>
+                        <span>Confirmados</span>
+                    </div>
+                </div>
+                <div class="gold-metrics-list">
+                    <div class="gm-line">
+                        <span>Sismos confirmados:</span>
+                        <strong id="statLimpios" class="mono accent-emerald">...</strong>
+                    </div>
+                    <div class="gm-line">
+                        <span>Falsas alarmas filtradas:</span>
+                        <strong id="statDescartados" class="mono accent-rose">...</strong>
+                    </div>
+                    <div class="gm-line">
+                        <span>Peligro Alto / Crítico:</span>
+                        <strong id="statAltoRiesgo" class="mono accent-amber">...</strong>
+                    </div>
+                    <div class="gm-line">
+                        <span>Alertas de Tsunami:</span>
+                        <strong id="statTsunamis" class="mono accent-cyan">...</strong>
+                    </div>
+                </div>
+            </div>
+            <div id="qualityMetricsRow" class="quality-mini-bars"></div>
+        </article>
+    </section>
+
+    <!-- Gaveta de Señales Descartadas -->
+    <section id="rawSampleDrawer" class="raw-sample-box hidden" aria-label="Señales sísmicas descartadas durante la verificación"></section>
+
+    <!-- Fila Geoespacial y Analítica: Mapa Global en Vivo + Resumen de Impacto -->
+    <section class="geo-analytics-grid" aria-label="Mapa sísmico global y resumen de impacto">
+        <!-- Mapa Sísmico Global Interactivo -->
+        <div class="map-card">
+            <div class="card-topbar">
+                <div>
+                    <h2>Mapa Mundial de Epicentros Confirmados</h2>
+                    <p>Los círculos indican el tamaño del sismo y el color su nivel de peligro para la población</p>
+                </div>
+                <div class="map-legend">
+                    <span class="leg-item"><i class="leg-dot dot-crit"></i>Crítico</span>
+                    <span class="leg-item"><i class="leg-dot dot-high"></i>Alto</span>
+                    <span class="leg-item"><i class="leg-dot dot-mod"></i>Moderado</span>
+                    <span class="leg-item"><i class="leg-dot dot-low"></i>Bajo</span>
+                    <button type="button" id="btnMapaOscuro" class="btn btn-glass-sm">Oscuro</button>
+                    <button type="button" id="btnMapaRelieve" class="btn btn-glass-sm">Relieve</button>
+                    <button type="button" id="btnMapaSatelite" class="btn btn-glass-sm">Satélite</button>
+                    <button type="button" id="btnResetMapa" class="btn btn-glass-sm">Vista Global</button>
+                </div>
+            </div>
+            <div id="mapaSismico" class="seismic-map-canvas" role="application" aria-label="Mapa interactivo de epicentros sísmicos"></div>
+        </div>
+
+        <!-- Panel de Resumen de Impacto -->
+        <div class="analytics-card">
+            <div class="card-topbar">
+                <div>
+                    <h2>Panorama de Impacto Sísmico</h2>
+                    <p>Indicadores de fuerza y profundidad de los sismos en pantalla</p>
+                </div>
+                <span id="statMagMax" class="max-mag-chip mono">Máx M ...</span>
+            </div>
+
+            <div class="analytics-kpis-mini">
+                <div class="ak-box">
+                    <span>Energía liberada (equiv. TNT)</span>
+                    <strong id="statEnergiaTnt" class="mono accent-amber">...</strong>
+                </div>
+                <div class="ak-box">
+                    <span>Reportes de ciudadanos</span>
+                    <strong id="statReportesCount" class="mono accent-cyan">...</strong>
+                </div>
+            </div>
+
+            <div class="dist-block">
+                <h3>Proporción por Nivel de Peligro</h3>
+                <div id="distRiesgoBars" class="dist-bars"></div>
+            </div>
+
+            <div class="dist-block">
+                <h3>Proporción por Profundidad</h3>
+                <div id="distProfundidadBars" class="dist-bars"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cinturones y Regiones Sísmicas -->
+    <section class="zones-section" aria-label="Actividad sísmica por región del mundo">
+        <div class="section-head">
+            <div>
+                <h2>Actividad por Zonas Sísmicas del Mundo</h2>
+                <p>Haz clic en cualquier región para acercar el mapa y ver los sismos ocurridos allí</p>
+            </div>
+            <button type="button" id="btnVerTodasZonas" class="btn btn-glass hidden">Ver todas las regiones</button>
+        </div>
+        <div id="zonasGrid" class="zones-grid"></div>
+    </section>
+
+    <!-- Explorador de Eventos + Red Ciudadana -->
+    <div class="main-columns">
+        <section class="board-section">
+            <search class="toolbar">
+                <label class="search-box">
+                    <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+                    <input id="inputBuscar" type="search" placeholder="Buscar país, ciudad o región (ej. Peru, Chile, Mexico, Japan, Alaska)" aria-label="Buscar ubicación sísmica">
+                </label>
+
+                <select id="selectRiesgo" aria-label="Filtrar por nivel de peligro">
+                    <option value="TODOS">Todos los niveles de peligro</option>
+                    <option value="CRITICO">Peligro Crítico (M ≥ 6.0 / Tsunami)</option>
+                    <option value="ALTO">Peligro Alto (Fuerte / Superficial)</option>
+                    <option value="MODERADO">Peligro Moderado (M 4.0 – 4.9)</option>
+                    <option value="BAJO">Peligro Bajo (M &lt; 4.0)</option>
+                </select>
+
+                <select id="selectProfundidad" aria-label="Filtrar por profundidad">
+                    <option value="TODAS">Todas las profundidades</option>
+                    <option value="SUPERFICIAL">Superficial (&lt; 70 km · Más fuerte en superficie)</option>
+                    <option value="INTERMEDIO">Intermedio (70 – 300 km)</option>
+                    <option value="PROFUNDO">Profundo (&gt; 300 km)</option>
+                </select>
+
+                <select id="selectOrden" aria-label="Ordenar eventos por">
+                    <option value="RECIENTES">Más recientes primero</option>
+                    <option value="MAGNITUD">Mayor magnitud</option>
+                    <option value="SEVERIDAD">Mayor intensidad de impacto</option>
+                    <option value="SUPERFICIALES">Más superficiales</option>
+                    <option value="PERCIBIDOS">Más sentidos por personas</option>
+                </select>
+            </search>
+
+            <!-- Pills de regiones con wrap completo -->
+            <div id="zonaPills" class="zone-pills" role="tablist" aria-label="Filtrar por zona sísmica">
+                <button type="button" class="pill active" data-zona="TODAS"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>Todas</button>
+                <button type="button" class="pill" data-zona="DESTACADOS"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>En Seguimiento</button>
+                <button type="button" class="pill" data-zona="Cinturón Andino (Sudamérica)">Sudamérica (Perú / Chile)</button>
+                <button type="button" class="pill" data-zona="México, Centroamérica y Caribe">México y Centroamérica</button>
+                <button type="button" class="pill" data-zona="Norteamérica y Falla de San Andrés">Norteamérica</button>
+                <button type="button" class="pill" data-zona="Fosa de Japón y Pacífico Noroccidental">Japón y Asia-Pacífico</button>
+                <button type="button" class="pill" data-zona="Anillo de Indonesia y Oceanía">Indonesia y Oceanía</button>
+                <button type="button" class="pill" data-zona="Placa Euroasiática y Medio Oriente">Europa y Medio Oriente</button>
+                <button type="button" class="pill" data-zona="Dorsales Oceánicas Globales">Zonas Oceánicas</button>
+            </div>
+
+            <div tabindex="0" role="region" aria-label="Tabla de sismos confirmados" class="table-wrapper">
+                <table class="seismic-table">
+                    <thead>
+                    <tr>
+                        <th scope="col">Magnitud</th>
+                        <th scope="col">Lugar y Región</th>
+                        <th scope="col" class="num">Profundidad</th>
+                        <th scope="col" class="num">Impacto</th>
+                        <th scope="col">Peligro</th>
+                        <th scope="col">Fecha y Hora</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tablaSismos">
+                    <tr><td colspan="7" class="empty-row">Cargando boletín sísmico...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button type="button" id="btnPrev" class="btn btn-glass"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg>Anterior</button>
+                <span id="paginaLabel" class="page-text">Página 1</span>
+                <button type="button" id="btnNext" class="btn btn-glass">Siguiente<svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
+            </div>
+        </section>
+
+        <!-- Red Ciudadana: ¿Sentiste un sismo? -->
+        <aside class="reports-panel">
+            <div class="panel-header">
+                <span class="panel-icon"><svg class="i" aria-hidden="true"><use href="#i-radio"/></svg></span>
+                <div>
+                    <h2>Red Ciudadana: ¿Lo sentiste?</h2>
+                    <p>Reportes de percepción comunitaria en vivo</p>
+                </div>
+            </div>
+
+            <form id="formReporte" class="composer">
+                <div class="composer-target" id="targetLabel">
+                    <span>Evento: <strong>Monitoreo General</strong></span>
+                    <button type="button" id="btnLimpiarTarget" class="link-btn hidden">General</button>
+                </div>
+                <div class="composer-two-cols">
+                    <input id="inputAutor" type="text" maxlength="40" placeholder="Nombre o entidad" aria-label="Tu nombre" required>
+                    <input id="inputCiudad" type="text" maxlength="45" placeholder="Ciudad (ej. Lima, Ica)" aria-label="Tu ciudad" required>
+                </div>
+                <textarea id="inputComentario" rows="3" maxlength="280" placeholder="Describe intensidad percibida, duración, vibración de ventanas o alertas..." aria-label="Descripción del reporte" required></textarea>
+                <div class="composer-footer">
+                    <select id="selectIntensidad" aria-label="Intensidad Mercalli percibida">
+                        <option value="II - Muy débil">II · Muy débil</option>
+                        <option value="III - Leve" selected>III · Leve</option>
+                        <option value="IV - Moderado">IV · Moderado</option>
+                        <option value="V - Fuerte">V · Fuerte</option>
+                        <option value="VI+ - Severo">VI+ · Severo / Daños</option>
+                    </select>
+                    <button type="submit" class="btn btn-spark-run"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Reportar</button>
+                </div>
+            </form>
+
+            <div id="feedReportes" class="reports-feed">
+                <div class="empty-row">Cargando reportes ciudadanos...</div>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<!-- Modal de Ficha Científica del Sismo -->
+<div id="modalDetalle" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+        <button type="button" id="btnCerrarDetalle" class="modal-close" aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <div id="detalleBody"></div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCJ3ihp8E2H4kD_91iiVMwglv0KMUgQfbw&callback=initGoogleMaps"></script>
+</body>
+</html>

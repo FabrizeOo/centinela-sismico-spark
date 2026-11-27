@@ -1,0 +1,6 @@
+target/
+*.iml
+.DS_Store
+**/application-local.properties
+__pycache__/
+json-exports/
