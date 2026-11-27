@@ -1,8 +1,5 @@
-// URL del backend (en local usa localhost:8080; en Vercel usa el backend en Render)
-const DEFAULT_API = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.protocol === "file:")
-    ? "http://localhost:8080"
-    : "https://centinela-sismico-spark.onrender.com";
-const API_BASE_URL = new URLSearchParams(window.location.search).get("api") || DEFAULT_API;
+// URL del backend desplegado en Render (puedes usar ?api=http://localhost:8080 para pruebas locales)
+const API_BASE_URL = new URLSearchParams(window.location.search).get("api") || "https://centinela-sismico-spark.onrender.com";
 
 let paginaActual = 0;
 const TAMANO_PAGINA = 25;
